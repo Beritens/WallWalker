@@ -94,12 +94,12 @@ func _process(delta: float) -> void:
 			if(not right_foot_was_active):
 				leftFollow.progress = leftFollowTarget.progress
 				playSound = true
-			rightFollow.progress = lerpf(rightFollow.progress, rightFollowTarget.progress, weight)
+			rightFollow.progress = _lerp_progress(rightFollow, rightFollowTarget.progress, weight)
 		else:
 			if(right_foot_was_active):
 				rightFollow.progress = rightFollowTarget.progress
 				#playSound = true
-			leftFollow.progress = lerpf(leftFollow.progress, leftFollowTarget.progress, weight)
+			leftFollow.progress = _lerp_progress(leftFollow, leftFollowTarget.progress, weight)
 			
 		right_foot_was_active = right_foot_active
 		
@@ -140,6 +140,19 @@ func _process(delta: float) -> void:
 	_update_suction_cups.call_deferred()
 	
 		
+# Lerp a PathFollow2D's progress toward a target. On a looping path, progress
+# wraps at the seam, so move along the shortest way around instead of
+# sweeping back across the whole path.
+func _lerp_progress(follow: PathFollow2D, target: float, weight: float) -> float:
+	var path := follow.get_parent() as Path2D
+	if follow.loop and path != null and path.curve != null:
+		var length := path.curve.get_baked_length()
+		if length > 0.0:
+			var diff := fposmod(target - follow.progress + length * 0.5, length) - length * 0.5
+			return follow.progress + diff * weight
+	return lerpf(follow.progress, target, weight)
+
+
 func _update_suction_cups() -> void:
 	ikEndLeft.progress_ratio = 1.0
 	ikEndRight.progress_ratio = 1.0

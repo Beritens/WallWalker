@@ -5,6 +5,8 @@
 [ext_resource type="Script" uid="uid://cfudmy1uy8m8f" path="res://scripts/simple_walk.gd" id="2_fwhie"]
 [ext_resource type="Script" uid="uid://cn5hmno4qie87" path="res://addons/drawingodot/DrawCanvas.gd" id="2_irs4o"]
 [ext_resource type="Script" uid="uid://sak05py6opkv" path="res://scripts/box.gd" id="2_ocnvc"]
+[ext_resource type="AudioStream" path="res://sounds/punch_placeholder.wav" id="3_punch"]
+[ext_resource type="AudioStream" path="res://sounds/break_placeholder.wav" id="4_break"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ocnvc"]
 size = Vector2(62, 63)
@@ -49,11 +51,14 @@ modifications/1 = SubResource("SkeletonModification2DLookAt_yo5px")
 modifications/2 = SubResource("SkeletonModification2DTwoBoneIK_awi32")
 modifications/3 = SubResource("SkeletonModification2DLookAt_ajysn")
 
-[node name="Boxer" type="Node2D" unique_id=1079327251 node_paths=PackedStringArray("mainBody", "targetL", "targetR")]
+[node name="Boxer" type="Node2D" unique_id=1079327251 node_paths=PackedStringArray("mainBody", "targetL", "targetR", "body_hitbox", "parts")]
 script = ExtResource("1_ocnvc")
 mainBody = NodePath("MainBody")
 targetL = NodePath("IKTargets/l")
 targetR = NodePath("IKTargets/r")
+body_hitbox = NodePath("MainBody/Area2D2")
+parts = [NodePath("visuals/body"), NodePath("visuals/Fist"), NodePath("visuals/FootL"), NodePath("visuals/FootR")]
+break_sound = ExtResource("4_break")
 
 [node name="IKTargets" type="Node2D" parent="." unique_id=922896084 node_paths=PackedStringArray("ikR", "ikL", "attach_source", "progress_source")]
 script = ExtResource("2_fwhie")
@@ -87,12 +92,14 @@ position = Vector2(0, -10)
 position = Vector2(-12, -8.5)
 shape = SubResource("RectangleShape2D_ocnvc")
 
-[node name="Area2D" type="Area2D" parent="MainBody" unique_id=1335063265]
+[node name="Area2D" type="Area2D" parent="MainBody" unique_id=1335063265 node_paths=PackedStringArray("fist")]
 position = Vector2(0, -10)
 collision_layer = 2
 collision_mask = 2
 script = ExtResource("2_ocnvc")
 strength = 1200.0
+fist = NodePath("../Skeleton2D/main/Fist")
+punch_sound = ExtResource("3_punch")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="MainBody/Area2D" unique_id=686458472]
 position = Vector2(76, -14)

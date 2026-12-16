@@ -47,7 +47,7 @@ func _ready() -> void:
 # Landing (CollisionHandler) and jumping (Movement) happen in _physics_process,
 # so the decay in between must be counted in physics ticks too.
 func _physics_process(delta: float) -> void:
-	if Input.is_action_just_pressed("move_right") or Input.is_action_just_pressed("move_left"):
+	if attached and Input.is_action_just_pressed("turn"):
 		direction *= -1.0
 		currentSpeed = pathFollowSpeed
 	if attached:

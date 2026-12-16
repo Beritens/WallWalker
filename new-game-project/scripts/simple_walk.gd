@@ -25,6 +25,11 @@ var targetRRot: float
 var lerpLOld: float
 var lerpROld: float
 
+# distance actually walked (always increasing, independent of walk direction)
+var walked: float
+var lastProgress: float
+var walkDir := 1.0
+
 @export var ikR: Node2D
 @export var ikL: Node2D
 
@@ -69,22 +74,34 @@ func get_rotation_at(p: float) -> float:
 	return (groundPath.global_transform * gt).get_rotation()
 
 func _on_progress_change(progress: float) -> void:
+	var length := path.curve.get_baked_length()
+	var d := progress - lastProgress
+	# handle wrap-around at the path seam
+	if d > length * 0.5:
+		d -= length
+	elif d < -length * 0.5:
+		d += length
+	lastProgress = progress
+	if d != 0.0:
+		walkDir = signf(d)
+	walked += absf(d)
 	
+	var lerpR = max(0.0, fmod(0.02*walked, 2.0)-1.0)
+	var lerpL = max(0.0, fmod(0.02*walked-1.0, 2.0)-1.0)
 	
-	var lerpR = max(0.0, fmod(0.02*progress, 2.0)-1.0)
-	var lerpL = max(0.0, fmod(0.02*progress-1.0, 2.0)-1.0)
+	var ahead := fposmod(progress + 120.0 * walkDir, length)
 	
 	if(lerpROld > lerpR):
 		currR = targetR
 		currRRot = targetRRot
-		targetR = get_position_at_progress(progress + 120.0)
-		targetRRot = get_rotation_at(progress + 120.0)
+		targetR = get_position_at_progress(ahead)
+		targetRRot = get_rotation_at(ahead)
 		
 	if(lerpLOld > lerpL):
 		currL = targetL
 		currLRot = targetLRot
-		targetL = get_position_at_progress(progress + 120.0)
-		targetLRot = get_rotation_at(progress + 120.0)
+		targetL = get_position_at_progress(ahead)
+		targetLRot = get_rotation_at(ahead)
 	
 	lerpROld = lerpR
 	lerpLOld = lerpL
@@ -111,6 +128,8 @@ func _on_progress_change(progress: float) -> void:
 func _on_path_change(path_: Path2D, p: float) -> void:
 	path = path_
 	groundPath = path_.get_parent()
+	lastProgress = p
+	walked = 0.0
 	
 	lerpLOld = 1000000000.0
 	lerpROld = 1000000000.0
