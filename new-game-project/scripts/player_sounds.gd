@@ -15,9 +15,9 @@ func play_walk_sound() -> void:
 	var random_sound: AudioStream = walk_sounds.pick_random()
 	SoundEffectPlayer.play_audio(random_sound, walk_db)
 	
-func play_jump_sound() -> void:
+func play_jump_sound(pitch := 1.0, db_offset := 0.0) -> void:
 	if jump_sounds.is_empty():
 		return
 
 	var random_sound: AudioStream = jump_sounds.pick_random()
-	SoundEffectPlayer.play_audio(random_sound, jump_db)
+	SoundEffectPlayer.play_audio(random_sound, jump_db + db_offset, pitch)

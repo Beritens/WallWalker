@@ -46,6 +46,9 @@ func _ready() -> void:
 	# Run before every gameplay node in the same physics tick, so a jump pressed
 	# here is seen as "just pressed" by Movement in this tick.
 	process_physics_priority = -1000
+	# Hitstop lasts real time, and physics keeps ticking (with delta 0) while
+	# frozen, so it would eat this tick-counted simulation. Not what we measure.
+	Juice.enabled = false
 	add_child(_build_ground(PackedVector2Array(GROUND_POLYGON)))
 
 	var player := PLAYER_SCENE.instantiate()

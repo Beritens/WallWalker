@@ -18,6 +18,7 @@
 [ext_resource type="AudioStream" uid="uid://g8jhsnjpk0n7" path="res://sounds/suction2.wav" id="17_60mlk"]
 [ext_resource type="AudioStream" uid="uid://o3r1pwjad7nl" path="res://sounds/suction3.wav" id="18_i4ail"]
 [ext_resource type="AudioStream" uid="uid://c1w13monawrwt" path="res://sounds/suction4.wav" id="19_a38lo"]
+[ext_resource type="Script" uid="uid://co2sqhumru3qw" path="res://scripts/speed_feedback.gd" id="20_spdfb"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_yo5px"]
 animations = [{
@@ -1187,3 +1188,11 @@ script = ExtResource("15_oprun")
 walk_db = -10.0
 walk_sounds = Array[AudioStream]([ExtResource("16_4r5pv"), ExtResource("17_60mlk"), ExtResource("18_i4ail"), ExtResource("19_a38lo")])
 jump_sounds = Array[AudioStream]([ExtResource("17_60mlk"), ExtResource("18_i4ail")])
+
+[node name="SpeedFeedback" type="Node" parent="." unique_id=963990783 node_paths=PackedStringArray("follow_handler", "movement", "body", "visual", "player_sounds")]
+script = ExtResource("20_spdfb")
+follow_handler = NodePath("../FollowHandler")
+movement = NodePath("../PlayerObject/Movement")
+body = NodePath("../PlayerObject")
+visual = NodePath("../Visuals/Body/Main")
+player_sounds = NodePath("../Visuals/PlayerSounds")

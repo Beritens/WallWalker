@@ -7,10 +7,11 @@ var index: int = 0
 
 func _ready() -> void:
 	StreamPlayers.assign(get_children())
-func play_audio(resource, volume: float):
+func play_audio(resource, volume: float, pitch := 1.0):
 	var node = StreamPlayers[index]
 	
 	node.volume_db = volume
+	node.pitch_scale = pitch
 	node.stream = resource
 	node.play()
 	

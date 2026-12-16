@@ -11,14 +11,26 @@ extends Node
 const SPEED = 300.0
 const JUMP_VELOCITY = -400.0
 
+## A jump pressed up to this many seconds before landing still happens,
+## right on the landing tick. Makes bunny hops less frame-perfect.
+@export var jump_buffer_time := 0.12
+
 @export var source: Node
 @export var attach_signal: StringName
 var attached := false
+var _jump_buffer := 0.0  # seconds left on a jump pressed in the air
+var _press_age := 0.0    # seconds since that air press
+var _ground_time := 0.0  # seconds attached before this tick
 
 @onready var playerSounds: PlayerSounds = $"../../Visuals/PlayerSounds"
 
 signal detach(dir:Vector2)
 signal collision_detected(collision: KinematicCollision2D)
+## A real jump off a surface (not a push). speed is the path speed kept into
+## the jump, normal points away from the surface.
+## timing_error: how far the press was from the landing, in seconds. 0 means
+## pressed on the landing tick (buffered) or on the first tick on the ground.
+signal jumped(velocity: Vector2, speed: float, normal: Vector2, timing_error: float)
 
 # if no path follower:
 # freefall: add gravity, move with velocity
@@ -42,6 +54,12 @@ func _physics_process(delta: float) -> void:
 	#if not is_on_floor():
 	
 	if !followHandler.is_attached():
+		if Input.is_action_just_pressed("jump"):
+			_jump_buffer = jump_buffer_time
+			_press_age = 0.0
+		else:
+			_jump_buffer = maxf(0.0, _jump_buffer - delta)
+			_press_age += delta
 		body.velocity += body.get_gravity() * delta
 		body.move_and_slide()
 		for i in range(body.get_slide_collision_count()):
@@ -60,7 +78,12 @@ func _physics_process(delta: float) -> void:
 	#body.global_position = target_position
 
 	# Handle jump.
-	if Input.is_action_just_pressed("jump"):
+	var pressed_now := Input.is_action_just_pressed("jump")
+	if not pressed_now and _jump_buffer <= 0.0:
+		_ground_time += delta
+	else:
+		var timing_error := _ground_time if pressed_now else _press_age
+		_jump_buffer = 0.0
 		playerSounds.play_jump_sound()
 		
 		
@@ -73,6 +96,7 @@ func _physics_process(delta: float) -> void:
 		followHandler.detach(body.velocity)
 		detach.emit(body.velocity)
 		attached = false
+		jumped.emit(body.velocity, followHandler.currentSpeed, -up, timing_error)
 	
 
 
@@ -107,6 +131,7 @@ func _physics_process(delta: float) -> void:
 	
 func _on_attach(collider: Object, vel: Vector2, pos: Vector2) -> void:
 	body.velocity = Vector2.ZERO
+	_ground_time = 0.0
 	attached = true
 	
 func push(vec: Vector2) -> void:
