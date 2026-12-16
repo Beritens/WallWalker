@@ -1464,16 +1464,19 @@ position = Vector2(-14.9140625, 114.194824)
 points = PackedVector2Array(-6079.1333, 4423.303, -19484.215, 4397.6714)
 
 [node name="Boxer" parent="." unique_id=1079327251 instance=ExtResource("4_jorxo")]
-position = Vector2(2311.753, -1118.7798)
+position = Vector2(1945.8684, -1102.8511)
 direction = -1.0
 
-[node name="Boxer2" parent="." unique_id=1082509373 instance=ExtResource("4_jorxo")]
-position = Vector2(1953.4287, -919.63605)
+[node name="Boxer2" parent="." unique_id=172174547 instance=ExtResource("4_jorxo")]
+position = Vector2(2350.4922, -943.768)
 direction = -1.0
 
-[node name="Boxer3" parent="." unique_id=2059382959 instance=ExtResource("4_jorxo")]
-position = Vector2(2746.5566, -931.06854)
+[node name="Boxer3" parent="." unique_id=1382602020 instance=ExtResource("4_jorxo")]
+position = Vector2(2723.9915, -1116.6843)
 direction = -1.0
+
+[node name="Boxer4" parent="." unique_id=1438321243 instance=ExtResource("4_jorxo")]
+position = Vector2(532.9532, 133.3252)
 
 [editable path="Ground/Path2D5"]
 [editable path="Ground/Path2D6"]

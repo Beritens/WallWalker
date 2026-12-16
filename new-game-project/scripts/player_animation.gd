@@ -58,9 +58,14 @@ func _process(delta: float) -> void:
 		
 		
 			
+		# mainFollow only moves on physics ticks; draw at the interpolated
+		# position so the body (and the camera following it) moves every frame.
+		var render_transform := follow_handler.get_render_transform()
+		var render_progress := follow_handler.get_render_progress()
+
 		#main.global_rotation = mainFollow.global_rotation
 		var rotation_weight := 1.0 - exp(-20.0 * delta)
-		main.global_rotation = lerp_angle(main.global_rotation, mainFollow.global_rotation, rotation_weight)
+		main.global_rotation = lerp_angle(main.global_rotation, render_transform.get_rotation(), rotation_weight)
 		var new = false
 		if(mainFollow.get_parent() != rightFollow.get_parent() or groundPath == null):
 			new = true
@@ -73,8 +78,8 @@ func _process(delta: float) -> void:
 			groundPath = mainFollow.get_parent().get_parent()
 			
 		
-		rightFollowTarget.progress = mainFollow.progress + (forwardFoot if follow_handler.direction > 0.0 else -backwardFoot)
-		leftFollowTarget.progress = mainFollow.progress + (-forwardFoot if follow_handler.direction < 0.0 else backwardFoot)
+		rightFollowTarget.progress = render_progress + (forwardFoot if follow_handler.direction > 0.0 else -backwardFoot)
+		leftFollowTarget.progress = render_progress + (-forwardFoot if follow_handler.direction < 0.0 else backwardFoot)
 		
 		if (rightFollow.global_position - rightFollowTarget.global_position).length() > fooDistance and not right_foot_active:
 			right_foot_active = true
@@ -128,7 +133,7 @@ func _process(delta: float) -> void:
 			normalL = sampleL.x.rotated(-PI / 2.0).normalized()
 		
 		
-		main.global_position = mainFollow.global_position
+		main.global_position = render_transform.origin
 		ikLeft.global_position = global_positionL + normalL * 10.0
 		ikRight.global_position = global_positionR + normalR * 10.0
 		

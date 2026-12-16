@@ -7,6 +7,9 @@ var path: Path2D = null
 var progress := 0.0
 var direction := 1.0
 
+signal walkedDistance(progress: float)
+signal attachedToPath(path: Path2D, progress: float)
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	
@@ -24,6 +27,8 @@ func _initialize_path() -> void:
 	progress = path.curve.get_closest_offset(
 		path.to_local(global_position)
 	)
+	
+	attachedToPath.emit(path, progress)
 
 	set_process(true)
 
@@ -48,6 +53,8 @@ func _process(delta: float) -> void:
 		progress + speed * delta * direction,
 		path.curve.get_baked_length()
 	)
+	
+	walkedDistance.emit(progress)
 	var sampled := path.curve.sample_baked_with_rotation(progress)
 	var sampled_global := path.global_transform * sampled
 	
