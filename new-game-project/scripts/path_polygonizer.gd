@@ -43,18 +43,4 @@ func _sync_curve() -> void:
 
 
 func _on_parent_points_change() -> void:
-	var sampled_points := PackedVector2Array()
-
-	if _curve != null and _curve.point_count > 0:
-		var length := _curve.get_baked_length()
-		var distance := 0.0
-
-		while distance < length:
-			sampled_points.append(_curve.sample_baked(distance, true))
-			distance += resolution
-
-		# Always include the endpoint.
-		#if(not closed):
-			#sampled_points.append(_curve.sample_baked(length, true))
-
-	polygon = sampled_points
+	polygon = GroundGeometry.sample_polygon(_curve, resolution)

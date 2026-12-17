@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://drlwnjrdngniu" path="res://scripts/viewport_setup.gd" id="1_rwfkx"]
 [ext_resource type="Script" uid="uid://dgrr1dc3kdsf7" path="res://scripts/pixel_follow_canvas.gd" id="1_smmc4"]
-[ext_resource type="PackedScene" uid="uid://dsbst1y8nsp0s" path="res://scenes/test.tscn" id="1_xptp8"]
+[ext_resource type="PackedScene" uid="uid://dsbst1y8nsp0s" path="res://scenes/levels/test.tscn" id="1_xptp8"]
 [ext_resource type="Script" uid="uid://bhexx6mj1xv3q" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_2d.gd" id="2_a8x3i"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="3_s3qow"]
 [ext_resource type="Script" uid="uid://cjqxf5724wfi0" path="res://scripts/camera_setup.gd" id="3_smmc4"]

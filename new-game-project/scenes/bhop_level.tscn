@@ -1,0 +1,453 @@
+[gd_scene format=3 uid="uid://bf755g15f1kl6"]
+
+[ext_resource type="PackedScene" uid="uid://b3nb6ia2sxjjh" path="res://scenes/custom_ground.tscn" id="1_ground"]
+[ext_resource type="PackedScene" uid="uid://be8qbmt0fe144" path="res://scenes/player.tscn" id="2_player"]
+
+[sub_resource type="Curve2D" id="Curve2D_Start"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -700, 0, 0, 0, 0, 0, 300, 0, 0, 0, 0, 0, 300, 250, 0, 0, 0, 0, -700, 250, 0, 0, 0, 0, -700, 0)
+}
+point_count = 5
+metadata/_path2d_linked_seam = true
+
+[sub_resource type="Curve2D" id="Curve2D_Warmup1"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 420, 0, 0, 0, 0, 0, 780, 0, 0, 0, 0, 0, 780, 200, 0, 0, 0, 0, 420, 200, 0, 0, 0, 0, 420, 0)
+}
+point_count = 5
+metadata/_path2d_linked_seam = true
+
+[sub_resource type="Curve2D" id="Curve2D_Warmup2"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 900, 0, 0, 0, 0, 0, 1260, 0, 0, 0, 0, 0, 1260, 200, 0, 0, 0, 0, 900, 200, 0, 0, 0, 0, 900, 0)
+}
+point_count = 5
+metadata/_path2d_linked_seam = true
+
+[sub_resource type="Curve2D" id="Curve2D_Drop1"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 1380, 60, 0, 0, 0, 0, 1830, 204, 0, 0, 0, 0, 1830, 404, 0, 0, 0, 0, 1380, 404, 0, 0, 0, 0, 1380, 60)
+}
+point_count = 5
+metadata/_path2d_linked_seam = true
+
+[sub_resource type="Curve2D" id="Curve2D_Drop2"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 1910, 264, 0, 0, 0, 0, 2560, 472, 0, 0, 0, 0, 2560, 672, 0, 0, 0, 0, 1910, 672, 0, 0, 0, 0, 1910, 264)
+}
+point_count = 5
+metadata/_path2d_linked_seam = true
+
+[sub_resource type="Curve2D" id="Curve2D_Long1"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 2820, 572, 0, 0, 0, 0, 3380, 572, 0, 0, 0, 0, 3380, 722, 0, 0, 0, 0, 2820, 722, 0, 0, 0, 0, 2820, 572)
+}
+point_count = 5
+metadata/_path2d_linked_seam = true
+
+[sub_resource type="Curve2D" id="Curve2D_Long2"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 3680, 572, 0, 0, 0, 0, 4240, 572, 0, 0, 0, 0, 4240, 722, 0, 0, 0, 0, 3680, 722, 0, 0, 0, 0, 3680, 572)
+}
+point_count = 5
+metadata/_path2d_linked_seam = true
+
+[sub_resource type="Curve2D" id="Curve2D_Long3"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 4580, 572, 0, 0, 0, 0, 5120, 572, 0, 0, 0, 0, 5120, 722, 0, 0, 0, 0, 4580, 722, 0, 0, 0, 0, 4580, 572)
+}
+point_count = 5
+metadata/_path2d_linked_seam = true
+
+[sub_resource type="Curve2D" id="Curve2D_Roller"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 5420, 572, 0, 0, 0, 0, 5820, 572, 0, 0, 0, 0, 5849.264, 574.882, 0, 0, 0, 0, 5877.403, 583.418, 0, 0, 0, 0, 5903.336, 597.28, 0, 0, 0, 0, 5926.066, 615.934, 0, 0, 0, 0, 5944.72, 638.664, 0, 0, 0, 0, 5958.582, 664.597, 0, 0, 0, 0, 5967.118, 692.736, 0, 0, 0, 0, 5970, 722, 0, 0, 0, 0, 5967.118, 751.264, 0, 0, 0, 0, 5958.582, 779.403, 0, 0, 0, 0, 5944.72, 805.336, 0, 0, 0, 0, 5926.066, 828.066, 0, 0, 0, 0, 5903.336, 846.72, 0, 0, 0, 0, 5877.403, 860.582, 0, 0, 0, 0, 5849.264, 869.118, 0, 0, 0, 0, 5820, 872, 0, 0, 0, 0, 5420, 872, 0, 0, 0, 0, 5420, 572)
+}
+point_count = 20
+metadata/_path2d_linked_seam = true
+
+[sub_resource type="Curve2D" id="Curve2D_Back1"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 5920, 1807, 0, 0, 0, 0, 5220, 1807, 0, 0, 0, 0, 5220, 1607, 0, 0, 0, 0, 5920, 1502, 0, 0, 0, 0, 5920, 1807)
+}
+point_count = 5
+metadata/_path2d_linked_seam = true
+
+[sub_resource type="Curve2D" id="Curve2D_Return1"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 4440, 1707, 0, 0, 0, 0, 4960, 1707, 0, 0, 0, 0, 4960, 1857, 0, 0, 0, 0, 4440, 1857, 0, 0, 0, 0, 4440, 1707)
+}
+point_count = 5
+metadata/_path2d_linked_seam = true
+
+[sub_resource type="Curve2D" id="Curve2D_Return2"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 3630, 1707, 0, 0, 0, 0, 4150, 1707, 0, 0, 0, 0, 4150, 1857, 0, 0, 0, 0, 3630, 1857, 0, 0, 0, 0, 3630, 1707)
+}
+point_count = 5
+metadata/_path2d_linked_seam = true
+
+[sub_resource type="Curve2D" id="Curve2D_Return3"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 2810, 1707, 0, 0, 0, 0, 3310, 1707, 0, 0, 0, 0, 3310, 1857, 0, 0, 0, 0, 2810, 1857, 0, 0, 0, 0, 2810, 1707)
+}
+point_count = 5
+metadata/_path2d_linked_seam = true
+
+[sub_resource type="Curve2D" id="Curve2D_Kicker"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 2550, 1857, 0, 0, 0, 0, 1790, 1857, 0, 0, 0, 0, 1790, 957, 0, 0, 0, 0, 2050, 957, 0, 0, 0, 0, 2050, 1487, 0, 0, 0, 0, 2051.882, 1515.716, 0, 0, 0, 0, 2057.496, 1543.94, 0, 0, 0, 0, 2066.747, 1571.19, 0, 0, 0, 0, 2079.474, 1597, 0, 0, 0, 0, 2095.462, 1620.928, 0, 0, 0, 0, 2114.437, 1642.563, 0, 0, 0, 0, 2136.072, 1661.538, 0, 0, 0, 0, 2160, 1677.526, 0, 0, 0, 0, 2185.81, 1690.253, 0, 0, 0, 0, 2213.06, 1699.504, 0, 0, 0, 0, 2241.284, 1705.118, 0, 0, 0, 0, 2270, 1707, 0, 0, 0, 0, 2550, 1707, 0, 0, 0, 0, 2550, 1857)
+}
+point_count = 19
+metadata/_path2d_linked_seam = true
+
+[sub_resource type="Curve2D" id="Curve2D_Glide"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 2250, 1197, 0, 0, 0, 0, 2950, 1302, 0, 0, 0, 0, 2950, 1402, 0, 0, 0, 0, 2250, 1297, 0, 0, 0, 0, 2250, 1197)
+}
+point_count = 5
+metadata/_path2d_linked_seam = true
+
+[sub_resource type="Curve2D" id="Curve2D_Sprint1"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 3100, 1322, 0, 0, 0, 0, 3500, 1322, 0, 0, 0, 0, 3500, 1422, 0, 0, 0, 0, 3100, 1422, 0, 0, 0, 0, 3100, 1322)
+}
+point_count = 5
+metadata/_path2d_linked_seam = true
+
+[sub_resource type="Curve2D" id="Curve2D_Finish"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 3720, 1322, 0, 0, 0, 0, 4320, 1322, 0, 0, 0, 0, 4320, 1422, 0, 0, 0, 0, 3720, 1422, 0, 0, 0, 0, 3720, 1322)
+}
+point_count = 5
+metadata/_path2d_linked_seam = true
+
+[sub_resource type="RectangleShape2D" id="Rect_PitW1"]
+size = Vector2(140, 90)
+
+[sub_resource type="RectangleShape2D" id="Rect_PitW2"]
+size = Vector2(140, 90)
+
+[sub_resource type="RectangleShape2D" id="Rect_PitD1"]
+size = Vector2(140, 90)
+
+[sub_resource type="RectangleShape2D" id="Rect_PitD2"]
+size = Vector2(100, 90)
+
+[sub_resource type="RectangleShape2D" id="Rect_PitL1"]
+size = Vector2(280, 90)
+
+[sub_resource type="RectangleShape2D" id="Rect_PitL2"]
+size = Vector2(320, 90)
+
+[sub_resource type="RectangleShape2D" id="Rect_PitL3"]
+size = Vector2(360, 90)
+
+[sub_resource type="RectangleShape2D" id="Rect_PitL4"]
+size = Vector2(320, 90)
+
+[sub_resource type="RectangleShape2D" id="Rect_PitR1"]
+size = Vector2(280, 90)
+
+[sub_resource type="RectangleShape2D" id="Rect_PitR2"]
+size = Vector2(310, 90)
+
+[sub_resource type="RectangleShape2D" id="Rect_PitR3"]
+size = Vector2(340, 90)
+
+[sub_resource type="RectangleShape2D" id="Rect_PitR4"]
+size = Vector2(280, 90)
+
+[sub_resource type="RectangleShape2D" id="Rect_KickerSpikes"]
+size = Vector2(260, 60)
+
+[sub_resource type="RectangleShape2D" id="Rect_PitS1"]
+size = Vector2(170, 60)
+
+[sub_resource type="RectangleShape2D" id="Rect_PitS2"]
+size = Vector2(240, 60)
+
+[sub_resource type="RectangleShape2D" id="Rect_Floor"]
+size = Vector2(8820, 100)
+
+[sub_resource type="LabelSettings" id="LS_0"]
+font_size = 40
+font_color = Color(0.78, 0.88, 1, 0.85)
+
+[sub_resource type="LabelSettings" id="LS_1"]
+font_size = 40
+font_color = Color(0.78, 0.88, 1, 0.85)
+
+[sub_resource type="LabelSettings" id="LS_2"]
+font_size = 40
+font_color = Color(0.78, 0.88, 1, 0.85)
+
+[sub_resource type="LabelSettings" id="LS_3"]
+font_size = 40
+font_color = Color(0.78, 0.88, 1, 0.85)
+
+[sub_resource type="LabelSettings" id="LS_4"]
+font_size = 40
+font_color = Color(0.78, 0.88, 1, 0.85)
+
+[sub_resource type="LabelSettings" id="LS_5"]
+font_size = 90
+font_color = Color(0.78, 0.88, 1, 0.85)
+
+[node name="BhopLevel" type="Node2D" unique_id=304781418]
+
+[node name="Player" parent="." unique_id=292500619 instance=ExtResource("2_player")]
+position = Vector2(-450, -200)
+
+[node name="Ground" type="Node2D" parent="." unique_id=395732977]
+
+[node name="Start" parent="Ground" unique_id=491724972 instance=ExtResource("1_ground")]
+curve = SubResource("Curve2D_Start")
+
+[node name="Warmup1" parent="Ground" unique_id=573830582 instance=ExtResource("1_ground")]
+curve = SubResource("Curve2D_Warmup1")
+
+[node name="Warmup2" parent="Ground" unique_id=737342248 instance=ExtResource("1_ground")]
+curve = SubResource("Curve2D_Warmup2")
+
+[node name="Drop1" parent="Ground" unique_id=153793667 instance=ExtResource("1_ground")]
+curve = SubResource("Curve2D_Drop1")
+
+[node name="Drop2" parent="Ground" unique_id=942540383 instance=ExtResource("1_ground")]
+curve = SubResource("Curve2D_Drop2")
+
+[node name="Long1" parent="Ground" unique_id=554428593 instance=ExtResource("1_ground")]
+curve = SubResource("Curve2D_Long1")
+
+[node name="Long2" parent="Ground" unique_id=1068858643 instance=ExtResource("1_ground")]
+curve = SubResource("Curve2D_Long2")
+
+[node name="Long3" parent="Ground" unique_id=143212444 instance=ExtResource("1_ground")]
+curve = SubResource("Curve2D_Long3")
+
+[node name="Roller" parent="Ground" unique_id=579055602 instance=ExtResource("1_ground")]
+curve = SubResource("Curve2D_Roller")
+
+[node name="Back1" parent="Ground" unique_id=34613756 instance=ExtResource("1_ground")]
+curve = SubResource("Curve2D_Back1")
+
+[node name="Return1" parent="Ground" unique_id=1763435899 instance=ExtResource("1_ground")]
+curve = SubResource("Curve2D_Return1")
+
+[node name="Return2" parent="Ground" unique_id=1944455917 instance=ExtResource("1_ground")]
+curve = SubResource("Curve2D_Return2")
+
+[node name="Return3" parent="Ground" unique_id=68539396 instance=ExtResource("1_ground")]
+curve = SubResource("Curve2D_Return3")
+
+[node name="Kicker" parent="Ground" unique_id=350318673 instance=ExtResource("1_ground")]
+curve = SubResource("Curve2D_Kicker")
+
+[node name="Glide" parent="Ground" unique_id=189323967 instance=ExtResource("1_ground")]
+curve = SubResource("Curve2D_Glide")
+
+[node name="Sprint1" parent="Ground" unique_id=1934721024 instance=ExtResource("1_ground")]
+curve = SubResource("Curve2D_Sprint1")
+
+[node name="Finish" parent="Ground" unique_id=1639494498 instance=ExtResource("1_ground")]
+curve = SubResource("Curve2D_Finish")
+
+[node name="Hazards" type="Node2D" parent="." unique_id=1700582351]
+
+[node name="PitW1" type="StaticBody2D" parent="Hazards" unique_id=1139689479 groups=["death"]]
+position = Vector2(360, 185)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hazards/PitW1" unique_id=1608075027]
+shape = SubResource("Rect_PitW1")
+
+[node name="Polygon2D" type="Polygon2D" parent="Hazards/PitW1" unique_id=1204498762]
+color = Color(0.85, 0.18, 0.22, 1)
+polygon = PackedVector2Array(-70, 45, -70, -27, -46.667, -45, -23.333, -27, 0, -45, 23.333, -27, 46.667, -45, 70, -27, 70, 45)
+
+[node name="PitW2" type="StaticBody2D" parent="Hazards" unique_id=616652471 groups=["death"]]
+position = Vector2(840, 185)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hazards/PitW2" unique_id=467708891]
+shape = SubResource("Rect_PitW2")
+
+[node name="Polygon2D" type="Polygon2D" parent="Hazards/PitW2" unique_id=1332784546]
+color = Color(0.85, 0.18, 0.22, 1)
+polygon = PackedVector2Array(-70, 45, -70, -27, -46.667, -45, -23.333, -27, 0, -45, 23.333, -27, 46.667, -45, 70, -27, 70, 45)
+
+[node name="PitD1" type="StaticBody2D" parent="Hazards" unique_id=1347724918 groups=["death"]]
+position = Vector2(1320, 245)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hazards/PitD1" unique_id=1022073829]
+shape = SubResource("Rect_PitD1")
+
+[node name="Polygon2D" type="Polygon2D" parent="Hazards/PitD1" unique_id=1975234738]
+color = Color(0.85, 0.18, 0.22, 1)
+polygon = PackedVector2Array(-70, 45, -70, -27, -46.667, -45, -23.333, -27, 0, -45, 23.333, -27, 46.667, -45, 70, -27, 70, 45)
+
+[node name="PitD2" type="StaticBody2D" parent="Hazards" unique_id=1729136496 groups=["death"]]
+position = Vector2(1870, 449)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hazards/PitD2" unique_id=1905725671]
+shape = SubResource("Rect_PitD2")
+
+[node name="Polygon2D" type="Polygon2D" parent="Hazards/PitD2" unique_id=113741028]
+color = Color(0.85, 0.18, 0.22, 1)
+polygon = PackedVector2Array(-50, 45, -50, -27, -25, -45, 0, -27, 25, -45, 50, -27, 50, 45)
+
+[node name="PitL1" type="StaticBody2D" parent="Hazards" unique_id=482997975 groups=["death"]]
+position = Vector2(2690, 757)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hazards/PitL1" unique_id=2136540164]
+shape = SubResource("Rect_PitL1")
+
+[node name="Polygon2D" type="Polygon2D" parent="Hazards/PitL1" unique_id=1676766676]
+color = Color(0.85, 0.18, 0.22, 1)
+polygon = PackedVector2Array(-140, 45, -140, -27, -120, -45, -100, -27, -80, -45, -60, -27, -40, -45, -20, -27, 0, -45, 20, -27, 40, -45, 60, -27, 80, -45, 100, -27, 120, -45, 140, -27, 140, 45)
+
+[node name="PitL2" type="StaticBody2D" parent="Hazards" unique_id=259687357 groups=["death"]]
+position = Vector2(3530, 757)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hazards/PitL2" unique_id=83492670]
+shape = SubResource("Rect_PitL2")
+
+[node name="Polygon2D" type="Polygon2D" parent="Hazards/PitL2" unique_id=44477083]
+color = Color(0.85, 0.18, 0.22, 1)
+polygon = PackedVector2Array(-160, 45, -160, -27, -140, -45, -120, -27, -100, -45, -80, -27, -60, -45, -40, -27, -20, -45, 0, -27, 20, -45, 40, -27, 60, -45, 80, -27, 100, -45, 120, -27, 140, -45, 160, -27, 160, 45)
+
+[node name="PitL3" type="StaticBody2D" parent="Hazards" unique_id=1014552905 groups=["death"]]
+position = Vector2(4410, 757)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hazards/PitL3" unique_id=150319089]
+shape = SubResource("Rect_PitL3")
+
+[node name="Polygon2D" type="Polygon2D" parent="Hazards/PitL3" unique_id=120118968]
+color = Color(0.85, 0.18, 0.22, 1)
+polygon = PackedVector2Array(-180, 45, -180, -27, -160, -45, -140, -27, -120, -45, -100, -27, -80, -45, -60, -27, -40, -45, -20, -27, 0, -45, 20, -27, 40, -45, 60, -27, 80, -45, 100, -27, 120, -45, 140, -27, 160, -45, 180, -27, 180, 45)
+
+[node name="PitL4" type="StaticBody2D" parent="Hazards" unique_id=167412813 groups=["death"]]
+position = Vector2(5270, 757)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hazards/PitL4" unique_id=1472973925]
+shape = SubResource("Rect_PitL4")
+
+[node name="Polygon2D" type="Polygon2D" parent="Hazards/PitL4" unique_id=1117765309]
+color = Color(0.85, 0.18, 0.22, 1)
+polygon = PackedVector2Array(-160, 45, -160, -27, -140, -45, -120, -27, -100, -45, -80, -27, -60, -45, -40, -27, -20, -45, 0, -27, 20, -45, 40, -27, 60, -45, 80, -27, 100, -45, 120, -27, 140, -45, 160, -27, 160, 45)
+
+[node name="PitR1" type="StaticBody2D" parent="Hazards" unique_id=1162965610 groups=["death"]]
+position = Vector2(5090, 1892)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hazards/PitR1" unique_id=913239399]
+shape = SubResource("Rect_PitR1")
+
+[node name="Polygon2D" type="Polygon2D" parent="Hazards/PitR1" unique_id=912494922]
+color = Color(0.85, 0.18, 0.22, 1)
+polygon = PackedVector2Array(-140, 45, -140, -27, -120, -45, -100, -27, -80, -45, -60, -27, -40, -45, -20, -27, 0, -45, 20, -27, 40, -45, 60, -27, 80, -45, 100, -27, 120, -45, 140, -27, 140, 45)
+
+[node name="PitR2" type="StaticBody2D" parent="Hazards" unique_id=774470462 groups=["death"]]
+position = Vector2(4295, 1892)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hazards/PitR2" unique_id=2129607561]
+shape = SubResource("Rect_PitR2")
+
+[node name="Polygon2D" type="Polygon2D" parent="Hazards/PitR2" unique_id=917412319]
+color = Color(0.85, 0.18, 0.22, 1)
+polygon = PackedVector2Array(-155, 45, -155, -27, -132.857, -45, -110.714, -27, -88.571, -45, -66.429, -27, -44.286, -45, -22.143, -27, 0, -45, 22.143, -27, 44.286, -45, 66.429, -27, 88.571, -45, 110.714, -27, 132.857, -45, 155, -27, 155, 45)
+
+[node name="PitR3" type="StaticBody2D" parent="Hazards" unique_id=1568131096 groups=["death"]]
+position = Vector2(3470, 1892)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hazards/PitR3" unique_id=1189701053]
+shape = SubResource("Rect_PitR3")
+
+[node name="Polygon2D" type="Polygon2D" parent="Hazards/PitR3" unique_id=951724769]
+color = Color(0.85, 0.18, 0.22, 1)
+polygon = PackedVector2Array(-170, 45, -170, -27, -148.75, -45, -127.5, -27, -106.25, -45, -85, -27, -63.75, -45, -42.5, -27, -21.25, -45, 0, -27, 21.25, -45, 42.5, -27, 63.75, -45, 85, -27, 106.25, -45, 127.5, -27, 148.75, -45, 170, -27, 170, 45)
+
+[node name="PitR4" type="StaticBody2D" parent="Hazards" unique_id=563478692 groups=["death"]]
+position = Vector2(2680, 1892)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hazards/PitR4" unique_id=906589744]
+shape = SubResource("Rect_PitR4")
+
+[node name="Polygon2D" type="Polygon2D" parent="Hazards/PitR4" unique_id=853203375]
+color = Color(0.85, 0.18, 0.22, 1)
+polygon = PackedVector2Array(-140, 45, -140, -27, -120, -45, -100, -27, -80, -45, -60, -27, -40, -45, -20, -27, 0, -45, 20, -27, 40, -45, 60, -27, 80, -45, 100, -27, 120, -45, 140, -27, 140, 45)
+
+[node name="KickerSpikes" type="StaticBody2D" parent="Hazards" unique_id=511708642 groups=["death"]]
+position = Vector2(1915, 947)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hazards/KickerSpikes" unique_id=968745774]
+shape = SubResource("Rect_KickerSpikes")
+
+[node name="Polygon2D" type="Polygon2D" parent="Hazards/KickerSpikes" unique_id=35752920]
+color = Color(0.85, 0.18, 0.22, 1)
+polygon = PackedVector2Array(-130, 30, -130, -12, -108.333, -30, -86.667, -12, -65, -30, -43.333, -12, -21.667, -30, 0, -12, 21.667, -30, 43.333, -12, 65, -30, 86.667, -12, 108.333, -30, 130, -12, 130, 30)
+
+[node name="PitS1" type="StaticBody2D" parent="Hazards" unique_id=50704708 groups=["death"]]
+position = Vector2(3025, 1452)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hazards/PitS1" unique_id=879780050]
+shape = SubResource("Rect_PitS1")
+
+[node name="Polygon2D" type="Polygon2D" parent="Hazards/PitS1" unique_id=1169678487]
+color = Color(0.85, 0.18, 0.22, 1)
+polygon = PackedVector2Array(-85, 30, -85, -12, -63.75, -30, -42.5, -12, -21.25, -30, 0, -12, 21.25, -30, 42.5, -12, 63.75, -30, 85, -12, 85, 30)
+
+[node name="PitS2" type="StaticBody2D" parent="Hazards" unique_id=2033534192 groups=["death"]]
+position = Vector2(3610, 1452)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hazards/PitS2" unique_id=2017045361]
+shape = SubResource("Rect_PitS2")
+
+[node name="Polygon2D" type="Polygon2D" parent="Hazards/PitS2" unique_id=1213381164]
+color = Color(0.85, 0.18, 0.22, 1)
+polygon = PackedVector2Array(-120, 30, -120, -12, -100, -30, -80, -12, -60, -30, -40, -12, -20, -30, 0, -12, 20, -30, 40, -12, 60, -30, 80, -12, 100, -30, 120, -12, 120, 30)
+
+[node name="Floor" type="StaticBody2D" parent="Hazards" unique_id=1928350203 groups=["death"]]
+position = Vector2(2910, 2657)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hazards/Floor" unique_id=1767969740]
+shape = SubResource("Rect_Floor")
+
+[node name="Polygon2D" type="Polygon2D" parent="Hazards/Floor" unique_id=214014169]
+color = Color(0.85, 0.18, 0.22, 1)
+polygon = PackedVector2Array(-4410, 50, -4410, -32, -4389.955, -50, -4369.909, -32, -4349.864, -50, -4329.818, -32, -4309.773, -50, -4289.727, -32, -4269.682, -50, -4249.636, -32, -4229.591, -50, -4209.545, -32, -4189.5, -50, -4169.455, -32, -4149.409, -50, -4129.364, -32, -4109.318, -50, -4089.273, -32, -4069.227, -50, -4049.182, -32, -4029.136, -50, -4009.091, -32, -3989.045, -50, -3969, -32, -3948.955, -50, -3928.909, -32, -3908.864, -50, -3888.818, -32, -3868.773, -50, -3848.727, -32, -3828.682, -50, -3808.636, -32, -3788.591, -50, -3768.545, -32, -3748.5, -50, -3728.455, -32, -3708.409, -50, -3688.364, -32, -3668.318, -50, -3648.273, -32, -3628.227, -50, -3608.182, -32, -3588.136, -50, -3568.091, -32, -3548.045, -50, -3528, -32, -3507.955, -50, -3487.909, -32, -3467.864, -50, -3447.818, -32, -3427.773, -50, -3407.727, -32, -3387.682, -50, -3367.636, -32, -3347.591, -50, -3327.545, -32, -3307.5, -50, -3287.455, -32, -3267.409, -50, -3247.364, -32, -3227.318, -50, -3207.273, -32, -3187.227, -50, -3167.182, -32, -3147.136, -50, -3127.091, -32, -3107.045, -50, -3087, -32, -3066.955, -50, -3046.909, -32, -3026.864, -50, -3006.818, -32, -2986.773, -50, -2966.727, -32, -2946.682, -50, -2926.636, -32, -2906.591, -50, -2886.545, -32, -2866.5, -50, -2846.455, -32, -2826.409, -50, -2806.364, -32, -2786.318, -50, -2766.273, -32, -2746.227, -50, -2726.182, -32, -2706.136, -50, -2686.091, -32, -2666.045, -50, -2646, -32, -2625.955, -50, -2605.909, -32, -2585.864, -50, -2565.818, -32, -2545.773, -50, -2525.727, -32, -2505.682, -50, -2485.636, -32, -2465.591, -50, -2445.545, -32, -2425.5, -50, -2405.455, -32, -2385.409, -50, -2365.364, -32, -2345.318, -50, -2325.273, -32, -2305.227, -50, -2285.182, -32, -2265.136, -50, -2245.091, -32, -2225.045, -50, -2205, -32, -2184.955, -50, -2164.909, -32, -2144.864, -50, -2124.818, -32, -2104.773, -50, -2084.727, -32, -2064.682, -50, -2044.636, -32, -2024.591, -50, -2004.545, -32, -1984.5, -50, -1964.455, -32, -1944.409, -50, -1924.364, -32, -1904.318, -50, -1884.273, -32, -1864.227, -50, -1844.182, -32, -1824.136, -50, -1804.091, -32, -1784.045, -50, -1764, -32, -1743.955, -50, -1723.909, -32, -1703.864, -50, -1683.818, -32, -1663.773, -50, -1643.727, -32, -1623.682, -50, -1603.636, -32, -1583.591, -50, -1563.545, -32, -1543.5, -50, -1523.455, -32, -1503.409, -50, -1483.364, -32, -1463.318, -50, -1443.273, -32, -1423.227, -50, -1403.182, -32, -1383.136, -50, -1363.091, -32, -1343.045, -50, -1323, -32, -1302.955, -50, -1282.909, -32, -1262.864, -50, -1242.818, -32, -1222.773, -50, -1202.727, -32, -1182.682, -50, -1162.636, -32, -1142.591, -50, -1122.545, -32, -1102.5, -50, -1082.455, -32, -1062.409, -50, -1042.364, -32, -1022.318, -50, -1002.273, -32, -982.227, -50, -962.182, -32, -942.136, -50, -922.091, -32, -902.045, -50, -882, -32, -861.955, -50, -841.909, -32, -821.864, -50, -801.818, -32, -781.773, -50, -761.727, -32, -741.682, -50, -721.636, -32, -701.591, -50, -681.545, -32, -661.5, -50, -641.455, -32, -621.409, -50, -601.364, -32, -581.318, -50, -561.273, -32, -541.227, -50, -521.182, -32, -501.136, -50, -481.091, -32, -461.045, -50, -441, -32, -420.955, -50, -400.909, -32, -380.864, -50, -360.818, -32, -340.773, -50, -320.727, -32, -300.682, -50, -280.636, -32, -260.591, -50, -240.545, -32, -220.5, -50, -200.455, -32, -180.409, -50, -160.364, -32, -140.318, -50, -120.273, -32, -100.227, -50, -80.182, -32, -60.136, -50, -40.091, -32, -20.045, -50, 0, -32, 20.045, -50, 40.091, -32, 60.136, -50, 80.182, -32, 100.227, -50, 120.273, -32, 140.318, -50, 160.364, -32, 180.409, -50, 200.455, -32, 220.5, -50, 240.545, -32, 260.591, -50, 280.636, -32, 300.682, -50, 320.727, -32, 340.773, -50, 360.818, -32, 380.864, -50, 400.909, -32, 420.955, -50, 441, -32, 461.045, -50, 481.091, -32, 501.136, -50, 521.182, -32, 541.227, -50, 561.273, -32, 581.318, -50, 601.364, -32, 621.409, -50, 641.455, -32, 661.5, -50, 681.545, -32, 701.591, -50, 721.636, -32, 741.682, -50, 761.727, -32, 781.773, -50, 801.818, -32, 821.864, -50, 841.909, -32, 861.955, -50, 882, -32, 902.045, -50, 922.091, -32, 942.136, -50, 962.182, -32, 982.227, -50, 1002.273, -32, 1022.318, -50, 1042.364, -32, 1062.409, -50, 1082.455, -32, 1102.5, -50, 1122.545, -32, 1142.591, -50, 1162.636, -32, 1182.682, -50, 1202.727, -32, 1222.773, -50, 1242.818, -32, 1262.864, -50, 1282.909, -32, 1302.955, -50, 1323, -32, 1343.045, -50, 1363.091, -32, 1383.136, -50, 1403.182, -32, 1423.227, -50, 1443.273, -32, 1463.318, -50, 1483.364, -32, 1503.409, -50, 1523.455, -32, 1543.5, -50, 1563.545, -32, 1583.591, -50, 1603.636, -32, 1623.682, -50, 1643.727, -32, 1663.773, -50, 1683.818, -32, 1703.864, -50, 1723.909, -32, 1743.955, -50, 1764, -32, 1784.045, -50, 1804.091, -32, 1824.136, -50, 1844.182, -32, 1864.227, -50, 1884.273, -32, 1904.318, -50, 1924.364, -32, 1944.409, -50, 1964.455, -32, 1984.5, -50, 2004.545, -32, 2024.591, -50, 2044.636, -32, 2064.682, -50, 2084.727, -32, 2104.773, -50, 2124.818, -32, 2144.864, -50, 2164.909, -32, 2184.955, -50, 2205, -32, 2225.045, -50, 2245.091, -32, 2265.136, -50, 2285.182, -32, 2305.227, -50, 2325.273, -32, 2345.318, -50, 2365.364, -32, 2385.409, -50, 2405.455, -32, 2425.5, -50, 2445.545, -32, 2465.591, -50, 2485.636, -32, 2505.682, -50, 2525.727, -32, 2545.773, -50, 2565.818, -32, 2585.864, -50, 2605.909, -32, 2625.955, -50, 2646, -32, 2666.045, -50, 2686.091, -32, 2706.136, -50, 2726.182, -32, 2746.227, -50, 2766.273, -32, 2786.318, -50, 2806.364, -32, 2826.409, -50, 2846.455, -32, 2866.5, -50, 2886.545, -32, 2906.591, -50, 2926.636, -32, 2946.682, -50, 2966.727, -32, 2986.773, -50, 3006.818, -32, 3026.864, -50, 3046.909, -32, 3066.955, -50, 3087, -32, 3107.045, -50, 3127.091, -32, 3147.136, -50, 3167.182, -32, 3187.227, -50, 3207.273, -32, 3227.318, -50, 3247.364, -32, 3267.409, -50, 3287.455, -32, 3307.5, -50, 3327.545, -32, 3347.591, -50, 3367.636, -32, 3387.682, -50, 3407.727, -32, 3427.773, -50, 3447.818, -32, 3467.864, -50, 3487.909, -32, 3507.955, -50, 3528, -32, 3548.045, -50, 3568.091, -32, 3588.136, -50, 3608.182, -32, 3628.227, -50, 3648.273, -32, 3668.318, -50, 3688.364, -32, 3708.409, -50, 3728.455, -32, 3748.5, -50, 3768.545, -32, 3788.591, -50, 3808.636, -32, 3828.682, -50, 3848.727, -32, 3868.773, -50, 3888.818, -32, 3908.864, -50, 3928.909, -32, 3948.955, -50, 3969, -32, 3989.045, -50, 4009.091, -32, 4029.136, -50, 4049.182, -32, 4069.227, -50, 4089.273, -32, 4109.318, -50, 4129.364, -32, 4149.409, -50, 4169.455, -32, 4189.5, -50, 4209.545, -32, 4229.591, -50, 4249.636, -32, 4269.682, -50, 4289.727, -32, 4309.773, -50, 4329.818, -32, 4349.864, -50, 4369.909, -32, 4389.955, -50, 4410, -32, 4410, 50)
+
+[node name="Signs" type="Node2D" parent="." unique_id=1520851731]
+
+[node name="Sign0" type="Label" parent="Signs" unique_id=1671076491]
+offset_left = -640.0
+offset_top = -260.0
+text = "hop the moment you land - walking bleeds speed"
+label_settings = SubResource("LS_0")
+
+[node name="Sign1" type="Label" parent="Signs" unique_id=1168749703]
+offset_left = 1400.0
+offset_top = -140.0
+text = "downhill landings = speed"
+label_settings = SubResource("LS_1")
+
+[node name="Sign2" type="Label" parent="Signs" unique_id=304681225]
+offset_left = 3300.0
+offset_top = 312.0
+text = "keep it"
+label_settings = SubResource("LS_2")
+
+[node name="Sign3" type="Label" parent="Signs" unique_id=2011147767]
+offset_left = 5320.0
+offset_top = 312.0
+text = "run around it, jump from underneath"
+label_settings = SubResource("LS_3")
+
+[node name="Sign4" type="Label" parent="Signs" unique_id=1079011540]
+offset_left = 1230.0
+offset_top = 1187.0
+text = "up the wall, kick off it ->"
+label_settings = SubResource("LS_4")
+
+[node name="Sign5" type="Label" parent="Signs" unique_id=1931186633]
+offset_left = 3990.0
+offset_top = 1162.0
+text = "FINISH"
+label_settings = SubResource("LS_5")

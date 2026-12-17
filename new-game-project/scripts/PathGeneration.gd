@@ -51,50 +51,7 @@ func _request_update() -> void:
 	_rebuild.call_deferred()
 
 func _rebuild() -> void:
-	
 	_update_pending = false
-	
 	if not is_inside_tree():
 		return
-		
-	
-	var generated_curve := Curve2D.new()
-	
-	if points.size() > 1 and points[0].is_equal_approx(points[-1]):
-		points.remove_at(points.size() - 1)
-
-	if points.size() < 3:
-		curve = generated_curve
-		return
-	
-	var polygons := Geometry2D.offset_polygon(
-		points,
-		offset_distance,
-		Geometry2D.JOIN_ROUND
-	)
-	
-	
-	if polygons.size() != 1:
-		curve = generated_curve
-		if polygons.size() > 1:
-			push_warning("The offset produced multiple outlines (TODO: handle this)")
-		else:
-			return
-	
-	var outline := polygons[0]
-	var count = 0
-	
-	for point in outline:
-		if count == 0 or (point-generated_curve.get_point_position(count - 1)).length() > 0.01:
-			generated_curve.add_point(point)
-			count += 1
-	generated_curve.add_point(outline[0])
-	
-	curve = generated_curve
-	
-	
-	
-	# get offset polygon
-	
-	# change path
-	pass
+	curve = GroundGeometry.walk_curve(points, offset_distance)

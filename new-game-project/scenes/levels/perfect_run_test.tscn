@@ -1,0 +1,150 @@
+[gd_scene format=3 uid="uid://c66oubmibccvv"]
+
+[ext_resource type="PackedScene" uid="uid://be8qbmt0fe144" path="res://scenes/player.tscn" id="1_qaixn"]
+[ext_resource type="Script" uid="uid://clvohrj75p4i2" path="res://addons/run_designer/perfect_run.gd" id="2_lm8w3"]
+[ext_resource type="Script" uid="uid://dnce6a1b2src5" path="res://addons/run_designer/run_step.gd" id="3_oood0"]
+[ext_resource type="PackedScene" uid="uid://b3nb6ia2sxjjh" path="res://scenes/custom_ground.tscn" id="4_6l231"]
+[ext_resource type="Script" uid="uid://cy44ut2fjprrb" path="res://scripts/ground.gd" id="5_mju2h"]
+
+[sub_resource type="Curve2D" id="Curve2D_80eep"]
+_data = {
+"points": PackedVector2Array(-72.27897, 9.510391, 72.27897, -9.510391, 59.740784, -13.35321, -104.614296, -64.670654, 104.614296, 64.670654, 217.5539, 91.80914, 17.118704, -47.551952, -17.118704, 47.551952, 287.5452, 220.61572, 60.8665, 26.629093, -60.8665, -26.629093, 113.14276, 292.3156, 11.412469, 91.29975, -11.412469, -91.29975, -47.74347, 149.42078, 0, 0, 0, 0, -28.619019, 4.539856)
+}
+point_count = 6
+
+[sub_resource type="Curve2D" id="Curve2D_intrf"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 270.47803, 110.09454, 0, 0, 0, 0, 220.99048, 212.9143, 0, 0, 0, 0, -62.08374, 133.11566, 0, 0, 0, 0, 0, 0)
+}
+point_count = 5
+
+[sub_resource type="Curve2D" id="Curve2D_x7kmo"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -30.628418, -97.39197, 0, 0, 0, 0, 305.19824, 127.83215, 0, 0, 0, 0, 280.3346, 261.65674, 0, 0, 0, 0, -106.196655, 149.13342, 0, 0, 0, 0, -156.83215, -4.8045654)
+}
+point_count = 5
+
+[sub_resource type="Curve2D" id="Curve2D_7i7na"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 30.467285, 10.813965, 0, 0, 0, 0, 276.1902, 180.10547, 0, 0, 0, 0, 279.54932, 327.2898, 0, 0, 0, 0, -129.22192, 164.5586, 0, 0, 0, 0, -24.103516, 16.065186)
+}
+point_count = 5
+
+[sub_resource type="Curve2D" id="Curve2D_efvw6"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 300, 0, 0, 0, 0, 0, 300, 150, 0, 0, 0, 0, 0, 150, 0, 0, 0, 0, 0, 0)
+}
+point_count = 5
+
+[sub_resource type="Curve2D" id="Curve2D_imv6j"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -25.125488, -183.60449, -85.601685, -71.99826, 85.601685, 71.99826, 300, 0, 78.99372, -43.817593, -78.99372, 43.817593, 300, 150, 0, 0, 0, 0, 0, 150, 0, 0, 0, 0, -19.213379, -8.930908)
+}
+point_count = 5
+
+[sub_resource type="Curve2D" id="Curve2D_qaixn"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, -493.35992, 93.81795, 493.35992, -93.81795, 1084.4478, -456.25757, -488.77264, -149.63095, 488.77264, 149.63095, 2514.4883, -443.37158, 0, 0, 0, 0, 3197.3474, -154.59814, 0, 0, 0, 0, 0, 150, 0, 0, 0, 0, 0, 0)
+}
+point_count = 6
+
+[node name="PerfectRunTest" type="Node2D" unique_id=320615253]
+
+[node name="Player" parent="." unique_id=1003271293 instance=ExtResource("1_qaixn")]
+position = Vector2(559.49994, 330.99997)
+
+[node name="PerfectRun" type="Node2D" parent="." unique_id=1853554230]
+script = ExtResource("2_lm8w3")
+metadata/_custom_type_script = "uid://clvohrj75p4i2"
+
+[node name="Step1" type="Node2D" parent="PerfectRun" unique_id=1879167078]
+script = ExtResource("3_oood0")
+
+[node name="Block" type="Path2D" parent="PerfectRun/Step1" unique_id=1426613945 groups=["walkable"] instance=ExtResource("4_6l231")]
+position = Vector2(371.94662, 609.6279)
+curve = SubResource("Curve2D_80eep")
+script = ExtResource("5_mju2h")
+metadata/_edit_group_ = true
+
+[node name="Step2" type="Node2D" parent="PerfectRun" unique_id=1242934702]
+script = ExtResource("3_oood0")
+align_to_arrival = true
+align_angle = -0.76477736
+
+[node name="Block" type="Path2D" parent="PerfectRun/Step2" unique_id=1761777261 groups=["walkable"] instance=ExtResource("4_6l231")]
+position = Vector2(968.16644, 940.1245)
+rotation = 0.12635052
+scale = Vector2(0.9999948, 0.9999948)
+curve = SubResource("Curve2D_intrf")
+script = ExtResource("5_mju2h")
+metadata/_edit_group_ = true
+
+[node name="Step3" type="Node2D" parent="PerfectRun" unique_id=1927866093]
+script = ExtResource("3_oood0")
+align_to_arrival = true
+align_angle = -0.764993
+
+[node name="Block" type="Path2D" parent="PerfectRun/Step3" unique_id=115545326 groups=["walkable"] instance=ExtResource("4_6l231")]
+position = Vector2(1803.1458, 1422.6876)
+rotation = -0.0418849
+scale = Vector2(0.9999922, 0.9999922)
+curve = SubResource("Curve2D_x7kmo")
+script = ExtResource("5_mju2h")
+metadata/_edit_group_ = true
+
+[node name="Step4" type="Node2D" parent="PerfectRun" unique_id=21642587]
+script = ExtResource("3_oood0")
+align_to_arrival = true
+align_angle = -0.764993
+
+[node name="Block" type="Path2D" parent="PerfectRun/Step4" unique_id=1957621475 groups=["walkable"] instance=ExtResource("4_6l231")]
+position = Vector2(2831.8306, 1922.6035)
+rotation = -0.061673224
+scale = Vector2(0.9999843, 0.9999843)
+curve = SubResource("Curve2D_7i7na")
+script = ExtResource("5_mju2h")
+metadata/_edit_group_ = true
+
+[node name="Step5" type="Node2D" parent="PerfectRun" unique_id=1064491712]
+script = ExtResource("3_oood0")
+align_to_arrival = true
+align_angle = -2.560398012675681
+
+[node name="Block" type="Path2D" parent="PerfectRun/Step5" unique_id=113035107 groups=["walkable"] instance=ExtResource("4_6l231")]
+position = Vector2(4434.347, 2869.1316)
+rotation = -1.8904705
+scale = Vector2(0.999993, 0.999993)
+curve = SubResource("Curve2D_efvw6")
+script = ExtResource("5_mju2h")
+metadata/_edit_group_ = true
+
+[node name="Step6" type="Node2D" parent="PerfectRun" unique_id=1311103793]
+script = ExtResource("3_oood0")
+air_time = 0.8238
+ground_time = 0.2778
+align_to_arrival = true
+align_angle = -0.764993
+
+[node name="Block" type="Path2D" parent="PerfectRun/Step6" unique_id=690308339 groups=["walkable"] instance=ExtResource("4_6l231")]
+position = Vector2(4323.439, 4583.076)
+rotation = 0.74059945
+scale = Vector2(0.9999982, 0.9999982)
+curve = SubResource("Curve2D_imv6j")
+script = ExtResource("5_mju2h")
+metadata/_edit_group_ = true
+
+[node name="Step7" type="Node2D" parent="PerfectRun" unique_id=1500959774]
+script = ExtResource("3_oood0")
+air_time = 5.0
+landing_spot = 0.3167
+ground_time = 0.4762
+align_to_arrival = true
+align_angle = -2.909463863074547
+
+[node name="Block" type="Path2D" parent="PerfectRun/Step7" unique_id=1092449357 groups=["walkable"] instance=ExtResource("4_6l231")]
+position = Vector2(-5548.2466, 13121.11)
+rotation = -0.8870709
+scale = Vector2(0.99999774, 0.99999774)
+curve = SubResource("Curve2D_qaixn")
+script = ExtResource("5_mju2h")
+metadata/_edit_group_ = true
